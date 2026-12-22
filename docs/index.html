@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Judah Luxury Cars | Drive Royally</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html"><img src="images/logo.png" alt="Judah Luxury Cars — Drive Royally"></a>
+    <button class="menu-toggle" aria-label="Toggle navigation" onclick="document.querySelector('.nav').classList.toggle('open')">☰</button>
+    <nav class="nav">
+      <a href="#home">Home</a><a href="#inventory">Our Cars</a><a href="#about">About</a><a href="#contact">Contact</a>
+      <a class="cart-link" href="#inventory">Enquiry list <span id="cart-count">0</span></a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <p class="eyebrow">JUDAH LUXURY CARS</p>
+        <h1>Drive <span>Royally.</span></h1>
+        <p>Discover exceptional vehicles chosen for comfort, performance and presence.</p>
+        <a class="button gold-button" href="#inventory">Explore our collection</a>
+      </div>
+      <div class="hero-note"><span>THE ART OF ARRIVAL</span><strong>Luxury. Quality. Confidence.</strong></div>
+    </section>
+
+    <section class="intro section" id="about">
+      <p class="eyebrow">A ROYAL EXPERIENCE</p>
+      <h2>Find the car that <span>moves you.</span></h2>
+      <p class="muted">Explore our curated collection of premium vehicles. Browse the listings and send us an enquiry to begin your purchase journey.</p>
+    </section>
+
+    <section class="inventory section" id="inventory">
+      <div class="section-heading">
+        <div><p class="eyebrow">OUR COLLECTION</p><h2>Featured vehicles</h2></div>
+        <input id="search" type="search" placeholder="Search make or model..." aria-label="Search vehicles">
+      </div>
+      <div class="filters">
+        <button class="filter active" data-filter="All">All vehicles</button>
+        <button class="filter" data-filter="SUV">SUV</button>
+        <button class="filter" data-filter="Sedan">Sedan</button>
+        <button class="filter" data-filter="Luxury">Luxury</button>
+      </div>
+      <div class="car-grid" id="car-grid"></div>
+    </section>
+
+    <section class="contact section" id="contact">
+      <p class="eyebrow">LET'S TALK</p><h2>Your next car starts here.</h2>
+      <p>Contact Judah Luxury Cars for availability, viewing appointments and vehicle details.</p>
+      <a class="button gold-button" href="https://wa.me/254794628522" target="_blank" rel="noopener">Contact us on WhatsApp</a>
+      <p class="small muted">Sample vehicle listings and images are for prototype demonstration.</p>
+    </section>
+  </main>
+
+  <footer><img src="images/logo.png" alt="Judah Luxury Cars"><p>© <span id="year"></span> Judah Luxury Cars. Drive Royally.</p></footer>
+  <script src="js/vehicles.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
