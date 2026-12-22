@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Judah Luxury Cars | Admin</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    body { background:#f4f4f4; color:#222; }
+    .admin-wrap { max-width:1150px; margin:35px auto; padding:20px; }
+    .admin-header {
+      background:#111; color:#d4af37; padding:25px;
+      display:flex; justify-content:space-between; align-items:center;
+      flex-wrap:wrap; gap:15px; border-radius:8px;
+    }
+    .admin-header a { color:#d4af37; }
+    .admin-panel {
+      background:white; padding:25px; margin-top:22px;
+      border-radius:8px; box-shadow:0 3px 15px #00000010;
+    }
+    .admin-form {
+      display:grid; grid-template-columns:repeat(2,1fr); gap:16px;
+    }
+    .admin-form label { display:block; font-weight:600; margin-bottom:6px; }
+    .admin-form input,.admin-form select,.admin-form textarea {
+      width:100%; padding:12px; border:1px solid #ccc;
+      border-radius:5px; box-sizing:border-box;
+    }
+    .admin-form textarea { min-height:110px; resize:vertical; }
+    .full { grid-column:1/-1; }
+    .gold-btn {
+      background:#c5a028; color:#111; border:0; padding:12px 20px;
+      font-weight:bold; border-radius:5px; cursor:pointer;
+    }
+    .dark-btn {
+      background:#222; color:white; border:0; padding:10px 15px;
+      border-radius:5px; cursor:pointer;
+    }
+    .delete-btn { background:#a52626; color:white; border:0; padding:9px 13px; cursor:pointer; border-radius:4px; }
+    .vehicle-row {
+      display:flex; gap:15px; align-items:center; padding:14px 0;
+      border-bottom:1px solid #ddd;
+    }
+    .vehicle-row img { width:110px; height:75px; object-fit:cover; border-radius:5px; }
+    .vehicle-row .vehicle-info { flex:1; }
+    .preview-images { display:flex; flex-wrap:wrap; gap:10px; margin-top:12px; }
+    .preview-images img { width:100px; height:75px; object-fit:cover; border-radius:5px; }
+    .form-actions { display:flex; gap:10px; flex-wrap:wrap; }
+    @media(max-width:650px) {
+      .admin-form { grid-template-columns:1fr; }
+      .full { grid-column:auto; }
+      .vehicle-row { align-items:flex-start; flex-wrap:wrap; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="admin-wrap">
+  <header class="admin-header">
+    <div>
+      <h1>JUDAH LUXURY CARS</h1>
+      <p>Vehicle Management Dashboard</p>
+    </div>
+    <a href="index.html">View Website ↗</a>
+  </header>
+
+  <section class="admin-panel">
+    <h2 id="formTitle">Add New Vehicle</h2>
+
+    <form id="vehicleForm" class="admin-form">
+      <input type="hidden" id="vehicleId">
+
+      <div>
+        <label>Vehicle Name *</label>
+        <input id="name" required placeholder="e.g. Toyota Land Cruiser Sahara">
+      </div>
+
+      <div>
+        <label>Year *</label>
+        <input id="year" type="number" required placeholder="2019">
+      </div>
+
+      <div>
+        <label>Price (KES) *</label>
+        <input id="price" type="number" required min="0" placeholder="12500000">
+      </div>
+
+      <div>
+        <label>Category *</label>
+        <select id="category" required>
+          <option value="">Choose category</option>
+          <option>SUV</option>
+          <option>Luxury</option>
+          <option>Sedan</option>
+          <option>Pickup</option>
+          <option>Sports</option>
+          <option>Other</option>
+        </select>
+      </div>
+
+      <div>
+        <label>Engine</label>
+        <input id="engine" placeholder="4500CC V8 Twin-Turbo Diesel">
+      </div>
+
+      <div>
+        <label>Transmission</label>
+        <select id="transmission">
+          <option>Automatic</option>
+          <option>Manual</option>
+          <option>CVT</option>
+        </select>
+      </div>
+
+      <div>
+        <label>Fuel Type</label>
+        <select id="fuel">
+          <option>Diesel</option>
+          <option>Petrol</option>
+          <option>Hybrid</option>
+          <option>Electric</option>
+        </select>
+      </div>
+
+      <div>
+        <label>Location</label>
+        <input id="location" value="Kiambu Road">
+      </div>
+
+      <div class="full">
+        <label>Vehicle Description</label>
+        <textarea id="description" placeholder="Describe this vehicle..."></textarea>
+      </div>
+
+      <div class="full">
+        <label>Full Specifications (one specification per line)</label>
+        <textarea id="specifications" placeholder="4500CC V8 Twin-Turbo Diesel Engine&#10;Automatic Transmission&#10;4WD / Full-Time 4-Wheel Drive&#10;Premium Leather Upholstery"></textarea>
+      </div>
+
+      <div class="full">
+        <label>Upload Vehicle Photos *</label>
+        <input id="photos" type="file" accept="image/*" multiple>
+        <small>Select several photos. The first photo will be the main photo unless you choose another below.</small>
+        <div id="photoPreview" class="preview-images"></div>
+        <div id="mainPhotoChoice"></div>
+      </div>
+
+      <div class="full form-actions">
+        <button class="gold-btn" type="submit">Save Vehicle</button>
+        <button class="dark-btn" type="button" id="cancelEdit">Clear Form</button>
+      </div>
+    </form>
+  </section>
+
+  <section class="admin-panel">
+    <h2>Vehicle Inventory</h2>
+    <p id="vehicleCount">Loading vehicles...</p>
+    <div id="vehicleList"></div>
+  </section>
+</div>
+
+<script src="js/admin.js"></script>
+</body>
+</html>
